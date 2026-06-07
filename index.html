@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>江工·网络安全实验室 — 招新海报</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background: #0a0a0f;
+    font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    overflow-y: auto;
+    padding: 20px 0;
+  }
+
+  .poster {
+    width: 800px;
+    height: 1400px;
+    background: linear-gradient(160deg, #06060d 0%, #0d1117 30%, #0a0e14 100%);
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 0 80px rgba(0, 200, 100, 0.08), 0 0 200px rgba(0, 0, 0, 0.6);
+  }
+
+  /* ---------- 背景装饰 ---------- */
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0, 255, 100, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 100, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .bg-glow-1 {
+    position: absolute;
+    top: -80px; right: -120px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0, 200, 100, 0.07) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .bg-glow-2 {
+    position: absolute;
+    bottom: 200px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0, 160, 255, 0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  /* ---------- 顶部标签 ---------- */
+  .top-badge {
+    position: absolute;
+    top: 50px; left: 50%; transform: translateX(-50%);
+    border: 1px solid rgba(0, 200, 100, 0.4);
+    color: #00cc66;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    padding: 8px 30px;
+    border-radius: 2px;
+    background: rgba(0, 200, 100, 0.04);
+  }
+
+  /* ---------- 主标题 ---------- */
+  .title-block {
+    position: absolute;
+    top: 140px; width: 100%;
+    text-align: center;
+  }
+  .title-cn {
+    font-size: 52px; font-weight: 900;
+    letter-spacing: 8px;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .title-cn .accent { color: #00cc66; }
+  .title-en {
+    font-size: 15px; font-weight: 400;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 8px;
+  }
+
+  /* ---------- 分隔线 ---------- */
+  .divider {
+    position: absolute;
+    top: 310px; left: 50%; transform: translateX(-50%);
+    width: 80px; height: 2px;
+    background: linear-gradient(90deg, transparent, #00cc66, transparent);
+  }
+
+  /* ---------- 副标题 ---------- */
+  .subtitle {
+    position: absolute;
+    top: 350px; width: 100%;
+    text-align: center;
+    font-size: 22px; font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 4px;
+  }
+
+  /* ---------- 核心理念 ---------- */
+  .core-idea {
+    position: absolute;
+    top: 430px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 30px;
+  }
+  .idea-card {
+    width: 200px;
+    padding: 28px 20px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    text-align: center;
+    border-radius: 2px;
+  }
+  .idea-card .num {
+    font-size: 36px; font-weight: 900;
+    color: #00cc66;
+    opacity: 0.5;
+  }
+  .idea-card .label {
+    font-size: 14px; color: rgba(255,255,255,0.6);
+    margin-top: 6px;
+    letter-spacing: 2px;
+  }
+
+  /* ---------- 学习路径 ---------- */
+  .path-section {
+    position: absolute;
+    top: 600px; width: 100%;
+    padding: 0 60px;
+  }
+  .path-title {
+    text-align: center;
+    font-size: 18px; font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 6px;
+    margin-bottom: 32px;
+  }
+  .path-arrow {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px;
+  }
+  .path-step {
+    flex: 1;
+    height: 72px;
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px; font-weight: 700;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 2px;
+    background: rgba(255,255,255,0.02);
+    position: relative;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .path-step.python {
+    border-color: rgba(0, 200, 100, 0.3);
+    background: rgba(0, 200, 100, 0.04);
+    color: #00cc66;
+  }
+  .arrow {
+    font-size: 20px; color: rgba(0,200,100,0.4);
+    flex-shrink: 0;
+  }
+
+  /* ---------- 你将获得 ---------- */
+  .gains-section {
+    position: absolute;
+    top: 760px; width: 100%;
+    padding: 0 60px;
+  }
+  .gains-title {
+    text-align: center;
+    font-size: 18px; font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 6px;
+    margin-bottom: 24px;
+  }
+  .gains-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .gain-item {
+    padding: 16px 20px;
+    border-left: 2px solid #00cc66;
+    background: rgba(0, 200, 100, 0.02);
+  }
+  .gain-item .gain-head {
+    font-size: 14px; font-weight: 700;
+    color: #00cc66;
+    letter-spacing: 2px;
+  }
+  .gain-item .gain-desc {
+    font-size: 12px; color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+
+  /* ---------- 底部 ---------- */
+  .footer {
+    position: absolute;
+    bottom: 50px; width: 100%;
+    text-align: center;
+  }
+  .cta {
+    font-size: 24px; font-weight: 900;
+    color: #fff;
+    letter-spacing: 6px;
+    margin-bottom: 24px;
+  }
+  .cta .accent { color: #00cc66; }
+  .qr-img {
+    display: block;
+    margin: 0 auto;
+    width: 200px;
+    height: auto;
+    border: 2px solid rgba(0, 200, 100, 0.25);
+    border-radius: 4px;
+    padding: 6px;
+    background: #fff;
+  }
+  .tagline {
+    margin-top: 18px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 3px;
+  }
+
+  /* ---------- 角落装饰 ---------- */
+  .corner {
+    position: absolute;
+    width: 40px; height: 40px;
+    border-color: rgba(0, 200, 100, 0.3);
+    border-style: solid;
+  }
+  .corner-tl { top: 30px; left: 30px; border-width: 1px 0 0 1px; }
+  .corner-tr { top: 30px; right: 30px; border-width: 1px 1px 0 0; }
+  .corner-bl { bottom: 30px; left: 30px; border-width: 0 0 1px 1px; }
+  .corner-br { bottom: 30px; right: 30px; border-width: 0 1px 1px 0; }
+
+  /* ---------- 打印样式 ---------- */
+  @media print {
+    body { background: none; }
+    .poster { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+  <div class="bg-grid"></div>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- 四角 -->
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <!-- 顶部标签 -->
+  <div class="top-badge">江 工 网 络 安 全 实 验 室</div>
+
+  <!-- 主标题 -->
+  <div class="title-block">
+    <div class="title-cn">从<span class="accent">零</span>开始<br>成为<span class="accent">安全</span>极客</div>
+    <div class="title-en">CYBERSECURITY LAB · FRESHMAN RECRUIT</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 副标题 -->
+  <div class="subtitle">大一零基础 · 从这里启航</div>
+
+  <!-- 三个核心 -->
+  <div class="core-idea">
+    <div class="idea-card">
+      <div class="num">01</div>
+      <div class="label">Python 筑基</div>
+    </div>
+    <div class="idea-card">
+      <div class="num">02</div>
+      <div class="label">攻防实战</div>
+    </div>
+    <div class="idea-card">
+      <div class="num">03</div>
+      <div class="label">竞赛深造</div>
+    </div>
+  </div>
+
+  <!-- 学习路径 -->
+  <div class="path-section">
+    <div class="path-title">┃ 学 习 路 径 ┃</div>
+    <div class="path-arrow">
+      <div class="path-step python">Python<br>编程基础</div>
+      <div class="arrow">▸</div>
+      <div class="path-step">Web 安全<br>渗透测试</div>
+      <div class="arrow">▸</div>
+      <div class="path-step">CTF 竞赛<br>漏洞研究</div>
+      <div class="arrow">▸</div>
+      <div class="path-step">红蓝对抗<br>安全开发</div>
+    </div>
+  </div>
+
+  <!-- 你将获得 -->
+  <div class="gains-section">
+    <div class="gains-title">┃ 你 将 获 得 ┃</div>
+    <div class="gains-grid">
+      <div class="gain-item">
+        <div class="gain-head">🐍 扎实的编程功底</div>
+        <div class="gain-desc">从 Python 起步，系统掌握编程思维与工具链</div>
+      </div>
+      <div class="gain-item">
+        <div class="gain-head">🛡️ 攻防实战能力</div>
+        <div class="gain-desc">真实靶场演练，掌握渗透测试与防御技术</div>
+      </div>
+      <div class="gain-item">
+        <div class="gain-head">🏆 CTF 竞赛履历</div>
+        <div class="gain-desc">组队参加全国赛事，积累高含金量竞赛经验</div>
+      </div>
+      <div class="gain-item">
+        <div class="gain-head">🤝 志同道合的团队</div>
+        <div class="gain-desc">与技术狂热者同行，互相激励共同成长</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer">
+    <div class="cta">扫码加入 · <span class="accent">零基础亦可</span></div>
+    <img class="qr-img" src="qr.jpg" alt="扫码加入">
+    <div class="tagline">没有人生来就是大神 · 但每个人都可以从这里开始</div>
+  </div>
+</div>
+
+</body>
+</html>
